@@ -66,10 +66,10 @@
 <body>
     <div class="container">
         <h1>Chika Buddy — Privacy Policy</h1>
-        <p class="subtitle">Last updated: November 27, 2026 · Applies to Chika Buddy 1.7.0</p>
+        <p class="subtitle">Last updated: December 12, 2026 · Applies to Chika Buddy 1.7.0</p>
 
         <div class="highlight">
-            <p><strong>Summary:</strong> Chika Buddy has no accounts, ads, in-app purchases or third-party analytics. Your family's profiles, brushing records and photos are stored on your device. They are not sent to our servers. Camera images are processed on the device and are never stored or uploaded.</p>
+            <p><strong>Summary:</strong> Chika Buddy has no ads, in-app purchases or third-party analytics, and works fully without an account. Your family's profiles, brushing records and photos are stored on your device. Only if a parent turns on the optional Family sync are they uploaded, and then only end-to-end encrypted, so we cannot read them. Camera images are processed on the device and are never stored or uploaded.</p>
         </div>
 
         <h2>1. Information Stored on Your Device</h2>
@@ -100,37 +100,51 @@
         <p>Earlier versions (1.6.0 to 1.6.2) could also create a 90-day brushing PDF report, which was shared only when you chose to. Version 1.7.0 removed it.</p>
 
         <h2>4. Chika World Map</h2>
-        <p>Chika World shows only your own family's trees on an illustrated map that is built into the app. It uses no map service, no location permission and no device location. No other families appear, and your choices are not sent anywhere.</p>
+        <p>Chika World shows only your own family's trees on an illustrated map that is built into the app. It uses no map service, no location permission and no device location. No other families appear, and your choices are not sent anywhere, except inside the encrypted Family sync data if a parent turns it on.</p>
 
-        <h2>5. Network Requests</h2>
+        <h2>5. Family Sync (Optional Account)</h2>
+        <p>Family sync lets a parent use the app on several of the family's devices. It is off until a parent turns it on behind the parental gate (📊 View stats → Family sync) with Sign in with Apple. The app does not request your name or email address from Apple. The Guest profile is never synced.</p>
+        <ul>
+            <li><strong>End-to-end encryption:</strong> the first device creates a random 256-bit family key and keeps it in the iOS Keychain on that device only. Everything synced is encrypted on the device with AES-256-GCM before upload, so our server, and we, cannot read names, ages, photos or brushing records. Another device joins with a 54-character recovery code shown on the first device. If every signed-in device and the recovery code are lost, no one can decrypt the cloud copy; the data on each device is unaffected.</li>
+            <li><strong>What is synced (encrypted):</strong> profiles (name, optional age, character and Chika World place), up to 90 days of brushing records, streaks, stars and their history, the tree, badges, redeemed promo codes, feature settings, and a small copy of a profile's photo if it has one. Language, volume, reminders and finish-session selfies are not synced.</li>
+            <li><strong>When it syncs:</strong> after a completed brush, when the app returns to the foreground (at most every 10 minutes), after profile or tree changes, and when a parent taps "Sync now".</li>
+            <li><strong>What our server stores</strong> (Cloudflare Workers and D1): a random account ID and its creation time; a keyed hash of the Apple account identifier (never the identifier itself); hashes of session tokens; the encrypted data with version numbers and update times; and short-lived counters used for rate limits. It does not store email addresses, names, IP addresses, device IDs, Apple tokens or any readable profile or brushing data. Cloudflare, as our hosting provider, processes connection data such as IP addresses only to deliver requests.</li>
+            <li><strong>Retention:</strong> account data is kept until the account is deleted. Sessions expire after 90 days. Rate-limit counters expire within a day.</li>
+            <li><strong>Sign out and deletion:</strong> signing out removes the session and the family key from that device; its local data stays. <strong>Delete account</strong> in the same screen deletes all of the account's server data immediately and revokes the app's Sign in with Apple access. Apple tokens are used only in memory for that request and are never stored.</li>
+        </ul>
+        <p>Family sync publishes nothing. There is no public map, feed or profile, and no other family can see your data.</p>
+
+        <h2>6. Network Requests</h2>
         <ul>
             <li><strong>Version check:</strong> the app sends its bundle identifier to Apple's iTunes Lookup service to see whether an update is available.</li>
             <li><strong>Review prompt:</strong> after some milestones the app may ask Apple's system to show a rating prompt; Apple decides whether it appears.</li>
+        <li><strong>Family sync</strong> (only if a parent turns it on): encrypted data is sent to and fetched from our server, as described in section 5.</li>
         </ul>
-        <p>These requests do not include your family's profiles or records. As with any internet connection, network providers can see ordinary connection data such as an IP address. Friend invites and anonymous diagnostics exist in the code but are switched off in the App Store version; they would only be turned on after this policy is updated.</p>
+        <p>The version check and review prompt do not include your family's profiles or records. As with any internet connection, network providers can see ordinary connection data such as an IP address. Friend invites and anonymous diagnostics exist in the code but are switched off in the App Store version; they would only be turned on after this policy is updated.</p>
 
-        <h2>6. Data We Do Not Collect</h2>
+        <h2>7. Data We Do Not Collect</h2>
         <ul>
-            <li>No accounts, email addresses or phone numbers</li>
+            <li>No names, email addresses or phone numbers (Family sync uses Sign in with Apple without name or email)</li>
+            <li>No readable profiles, photos or brushing records on our servers</li>
             <li>No location data</li>
             <li>No advertising identifiers, ads or tracking</li>
             <li>No third-party analytics or crash-reporting SDKs</li>
             <li>No sale, rental or trade of any data</li>
         </ul>
 
-        <h2>7. Children's Privacy</h2>
-        <p>Chika Buddy is made for families with children. The app does not create accounts, does not profile children for advertising, and does not send their names, photos or brushing records to our servers. Parent-only features, such as backup and restore, are behind a parental gate.</p>
+        <h2>8. Children's Privacy</h2>
+        <p>Chika Buddy is made for families with children. Children cannot create accounts. The optional Family sync account belongs to the parent, is set up behind a parental gate, and stores only the hashed identifiers and encrypted data described in section 5. The app does not profile children for advertising and does not send their names, photos or brushing records to our servers in readable form. Parent-only features, such as backup and restore and Family sync, are behind a parental gate.</p>
 
-        <h2>8. Data Deletion</h2>
-        <p>You can delete a profile in the app, or delete all Chika Buddy data by uninstalling the app or clearing its data. Photos, cards or backup files that you already saved or shared to another app or your photo library must be deleted there. Device backups (such as iCloud Backup) follow your system settings.</p>
+        <h2>9. Data Deletion</h2>
+        <p>You can delete a profile in the app, or delete all Chika Buddy data by uninstalling the app or clearing its data. Photos, cards or backup files that you already saved or shared to another app or your photo library must be deleted there. Device backups (such as iCloud Backup) follow your system settings. If you use Family sync, Delete account in the Family sync screen deletes all server data for your account; you can also review the app's access in iOS Settings → Apple ID → Sign in with Apple.</p>
 
-        <h2>9. Security</h2>
-        <p>Data in the app is protected by your device's built-in security, including device encryption.</p>
+        <h2>10. Security</h2>
+        <p>Data in the app is protected by your device's built-in security, including device encryption. Family sync data is encrypted on the device before upload and sent over HTTPS; the key never leaves your family's devices except as the recovery code you keep.</p>
 
-        <h2>10. Changes to This Policy</h2>
+        <h2>11. Changes to This Policy</h2>
         <p>We will update this page, and its "Last updated" date, before any change in how the app handles data, including before any optional network feature is turned on.</p>
 
-        <h2>11. Contact Us</h2>
+        <h2>12. Contact Us</h2>
         <p>If you have questions about this policy, please contact us at:<br>
         Email: <a href="mailto:ggoboogihouse@gmail.com">ggoboogihouse@gmail.com</a></p>
 
