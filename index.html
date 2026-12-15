@@ -54,6 +54,7 @@
         }
         .highlight p { margin-bottom: 0; }
         a { color: #1976d2; }
+        code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
         .footer {
             margin-top: 48px;
             padding-top: 24px;
@@ -66,72 +67,105 @@
 <body>
     <div class="container">
         <h1>Chika Buddy — Privacy Policy</h1>
-        <p class="subtitle">Last updated: March 27, 2026</p>
+        <p class="subtitle">Last updated: December 15, 2026 · Applies to Chika Buddy 1.7.0</p>
+
         <div class="highlight">
-            <p><strong>Summary:</strong> Chika Buddy does not collect, store, or transmit any personal data to external servers. All app data is stored locally on your device only.</p>
+            <p><strong>Summary:</strong> Chika Buddy has no ads, in-app purchases or third-party analytics, and works fully without an account. Your family's profiles, brushing records and photos are stored on your device. Only if a parent turns on the optional Family sync are they uploaded, and then only end-to-end encrypted, so we cannot read them. Only if a parent chooses to publish a tree on the public World Map do a nickname, a character, a country or region picked from a list and the tree itself become public. Camera images are processed on the device and are never stored or uploaded.</p>
         </div>
-        <h2>1. Information We Collect</h2>
-        <p>Chika Buddy collects minimal information to provide its core functionality:</p>
+
+        <p>Family sync, Sign in with Apple, Sign in with Google and the public World Map are part of version 1.7.0. Earlier versions (up to 1.6.2) have no account and send none of the data described in sections 5 and 6.</p>
+
+        <h2>1. Information Stored on Your Device</h2>
+        <p>To work, the app stores the following in its local storage on your device:</p>
         <ul>
-            <li><strong>Nickname</strong> (optional): A display name you choose, used only within the app to personalize brushing messages.</li>
-            <li><strong>Brushing history</strong>: Records of completed brushing sessions, including date, duration, and character used.</li>
-            <li><strong>App preferences</strong>: Your selected language, character, brushing duration, and volume settings.</li>
-            <li><strong>Streak data</strong>: Daily brushing streak count for motivation tracking.</li>
+            <li><strong>Profiles:</strong> names or nicknames you enter, optional age, chosen character, and an optional profile photo.</li>
+            <li><strong>Brushing records:</strong> up to 90 days of sessions, including time, measured and planned duration, completion, guide steps, estimated coverage of four mouth areas, a detected-brushing ratio and whether a grown-up checked the session.</li>
+            <li><strong>Progress and rewards:</strong> streaks, milestones, stars and their history, the Good Habit Tree's growth and decorations, and badges.</li>
+            <li><strong>Chika World place:</strong> the country, or region within it, that a profile picks for its tree on the in-app map.</li>
+            <li><strong>Settings:</strong> language, music and voice settings, reminders, text size and similar preferences.</li>
+            <li><strong>Photos:</strong> optional finish-session selfies are kept in the app's local cache until you save or share them.</li>
         </ul>
-        <p><strong>All of the above data is stored exclusively on your device.</strong> No data is transmitted to any server, cloud service, or third party.</p>
-        <h2>2. Data Storage</h2>
-        <p>All data is stored locally on your device using the device's built-in storage system. We do not operate any servers or databases. Your data never leaves your device.</p>
-        <h2>3. Data We Do NOT Collect</h2>
-        <p>Chika Buddy does <strong>not</strong> collect:</p>
+        <p>Deleting a profile removes its records. Uninstalling the app or clearing its data removes the app's local storage.</p>
+
+        <h2>2. Camera and Face Data</h2>
+        <p>Mirror Mode uses the front camera for a live preview. On the device, Google ML Kit face detection and, on iOS, Apple's Vision hand-pose detection read the position of the face, lips and hands in each frame. These signals are used only to place AR headwear (such as a crown or hat) above the head and to estimate brushing activity.</p>
         <ul>
-            <li>Email addresses, phone numbers, or real names</li>
-            <li>Location data (GPS or otherwise)</li>
-            <li>Device identifiers or advertising IDs</li>
-            <li>Usage analytics or behavioral tracking data</li>
-            <li>Photos, contacts, or any other personal files</li>
-            <li>Health data or biometric identifiers (see Section 6 for details on camera and face data)</li>
+            <li>Camera frames, face and hand landmarks and coordinates are processed in real time and then discarded. They are never stored or uploaded.</li>
+            <li>Session records keep only summary values (estimated coverage and detection ratio), not camera data.</li>
+            <li>The app does not perform facial recognition or identification and creates no face templates or faceprints.</li>
+            <li>Camera access is optional and requires your permission. Basic Mode works without the camera. The app does not record audio.</li>
         </ul>
-        <h2>4. Third-Party Services</h2>
-        <p>Chika Buddy does not integrate with any third-party services, including:</p>
+        <p>Brushing detection and coverage are estimates for habit tracking, not a dental assessment.</p>
+
+        <h2>3. Photos, Sharing and Backups</h2>
+        <p>Choosing a profile photo and saving a certificate or selfie use the standard iOS permissions; saving asks only for permission to add photos to your library. Photos, certificates, tree pictures and weekly cards are shared only when you choose to share them through the system share sheet. The service you send them to applies its own policy. Apart from the encrypted profile-photo copy that Family sync uploads when a parent turns it on (section 5), the app does not upload photos.</p>
+        <p><strong>Backup &amp; restore</strong> (behind a parental gate) creates a file containing profiles (including Chika World places), brushing records, stars, tree and badge progress, redeemed promo codes, settings and profile photos, and opens the share sheet so you choose where it goes. By default the file is encrypted on the device with a password the parent sets (AES-256-GCM); without that password nobody, including us, can read it, and a forgotten password cannot be recovered. The parent can switch the password off, in which case the file is not encrypted. Either way, please delete the file when you no longer need it. Restoring reads the file on the device; nothing is sent to us.</p>
+        <p>Earlier versions (1.6.0 to 1.6.2) could also create a 90-day brushing PDF report, which was shared only when you chose to. Version 1.7.0 removed it.</p>
+
+        <h2>4. Chika World Map</h2>
+        <p>Chika World shows your family's trees on an illustrated map that is built into the app. Each profile can pick a country, or a region within it, for its tree. The map uses no map service, no location permission and no device location. The place you pick stays on the device, with two exceptions: it is included in the encrypted Family sync data if a parent turns sync on (section 5), and it becomes public if a parent publishes that profile's tree on the public World Map (section 6). Unless a tree is published, your family's trees appear only on your family's devices.</p>
+
+        <h2>5. Family Sync (Optional Account)</h2>
+        <p>Family sync lets a parent use the app on several of the family's devices. Nothing is sent until a parent turns it on behind the parental gate (📊 View stats → Family sync) with Sign in with Apple or Sign in with Google. The app does not request your name or email address from Apple or Google. The Guest profile is never synced.</p>
         <ul>
-            <li>No advertising networks or ad SDKs</li>
-            <li>No analytics services (e.g., Google Analytics, Firebase Analytics)</li>
-            <li>No crash reporting services</li>
-            <li>No social media SDKs</li>
-            <li>No tracking technologies of any kind</li>
+            <li><strong>Sign in with Google:</strong> Google's sign-in page opens in the system sign-in sheet, so what you type there goes to Google and not to the app. The app asks Google only for the basic sign-in permission (<code>openid</code>), which gives it an account identifier and no email, name or profile. Google learns that your Google account signed in to Chika Buddy and handles that under its own privacy policy; the app sends Google nothing about profiles or brushing. Right after each sign-in the app asks Google to revoke its access again, and it keeps no Google token. Sign in with Apple and Sign in with Google open separate family accounts, so a family should use the same one on every device.</li>
+            <li><strong>End-to-end encryption:</strong> the first device creates a random 256-bit family key and keeps it in the iOS Keychain on that device only. Everything synced is encrypted on the device with AES-256-GCM before upload, so our server, and we, cannot read names, ages, photos or brushing records. Another device joins with a 54-character recovery code shown on the first device. If every signed-in device and the recovery code are lost, no one can decrypt the cloud copy; the data on each device is unaffected.</li>
+            <li><strong>What is synced (encrypted):</strong> profiles (name, optional age, character and Chika World place), up to 90 days of brushing records, streaks, stars and their history, the tree, badges, redeemed promo codes, feature settings, and a small copy of a profile's photo if it has one. Language, volume, reminders and finish-session selfies are not synced.</li>
+            <li><strong>When it syncs:</strong> after a completed brush, when the app returns to the foreground (at most every 10 minutes), after profile or tree changes, and when a parent taps "Sync now".</li>
+            <li><strong>What our server stores</strong> (Cloudflare Workers and D1): a random account ID and its creation time; a keyed hash of the Apple or Google account identifier (never the identifier itself); hashes of session tokens; the encrypted data with version numbers and update times; and short-lived counters used for rate limits. It does not store email addresses, names, IP addresses, device IDs, Apple or Google tokens or any readable profile or brushing data. Cloudflare, as our hosting provider, processes connection data such as IP addresses only to deliver requests.</li>
+            <li><strong>Retention:</strong> account data is kept until the account is deleted. Sessions expire after 90 days. Rate-limit counters expire within a day.</li>
+            <li><strong>Sign out and deletion:</strong> signing out removes the session and the family key from that device; its local data stays. <strong>Delete account</strong> in the same screen deletes all of the account's server data immediately; local data stays. For an account opened with Sign in with Apple it also revokes the app's Sign in with Apple access; Apple tokens are used only in memory for that request and are never stored. For an account opened with Sign in with Google there is no access left to revoke, because the app asks Google to revoke it right after each sign-in; you can check this under third-party connections in your Google Account.</li>
         </ul>
-        <h2>5. Children's Privacy</h2>
-        <p>Chika Buddy is designed to be safe and enjoyable for users of all ages, including children. We do not knowingly collect personal information from anyone, including children under the age of 13. Since no personal data is collected or transmitted, no parental consent mechanism is required.</p>
-        <h2>6. Camera and Face Data</h2>
-        <p>Chika Buddy includes a "Mirror Mode" feature that uses the device's front-facing camera to display real-time augmented reality (AR) effects while the child brushes their teeth. This section explains how camera and face data are handled.</p>
-        <h3 style="font-size:17px; margin-top:20px; margin-bottom:8px;">6.1 What Face Data We Process</h3>
-        <p>When Mirror Mode is active, the app uses Apple's on-device face detection APIs (via the device camera) to detect the position and basic geometry of the user's face in real-time. This includes approximate face bounding box coordinates and facial landmark positions (e.g., eyes, nose, mouth) needed to position AR effects on the screen.</p>
-        <h3 style="font-size:17px; margin-top:20px; margin-bottom:8px;">6.2 How Face Data Is Used</h3>
-        <p>Face data is used solely and exclusively to render AR effects (such as hats, glasses, animal ears, and other fun overlays) on the live camera preview in real-time. The purpose is to encourage children to watch themselves while brushing, which helps them brush longer and more thoroughly.</p>
-        <h3 style="font-size:17px; margin-top:20px; margin-bottom:8px;">6.3 Face Data Storage and Retention</h3>
-        <p>Face data is <strong>processed entirely on-device in real-time and is never stored</strong>. Each video frame is processed, used to position the AR effect, and then immediately discarded. No face data is written to disk, saved to any file, or persisted in any form. When the user leaves Mirror Mode or closes the app, all face data processing stops immediately and no face data remains.</p>
-        <h3 style="font-size:17px; margin-top:20px; margin-bottom:8px;">6.4 Face Data Sharing</h3>
-        <p>Face data is <strong>never transmitted, shared, or disclosed to any third party</strong>. All face detection processing occurs locally on the device using Apple's built-in frameworks. No face data is sent to any server, cloud service, analytics provider, or any other external party. The developer does not have access to any face data at any time.</p>
-        <h3 style="font-size:17px; margin-top:20px; margin-bottom:8px;">6.5 Camera Permissions</h3>
-        <p>Camera access requires the user's explicit permission through the standard iOS permission dialog. Camera access can be revoked at any time through the device's Settings. The app functions normally without camera access — Mirror Mode simply will not be available.</p>
-        <h3 style="font-size:17px; margin-top:20px; margin-bottom:8px;">6.6 No Facial Recognition or Identification</h3>
-        <p>Chika Buddy does <strong>not</strong> perform facial recognition, facial identification, or any form of biometric identification. The app does not create face profiles, face templates, or faceprints. The face detection is used only to determine where to place visual AR effects on the screen.</p>
-        <h2>7. Data Sharing</h2>
-        <p>We do not share, sell, rent, or trade any user data with any third party. Since all data is stored locally on your device, there is no data on our end to share.</p>
-        <h2>8. Data Deletion</h2>
-        <p>You can delete all Chika Buddy data at any time by:</p>
+        <p>Family sync itself publishes nothing. Publishing a tree on the public World Map is a separate choice a parent makes (section 6).</p>
+
+        <h2>6. Public World Map (Optional)</h2>
+        <p>From version 1.7.0, the Chika World map can also show trees that other families chose to publish. Opening the map only downloads the public trees; it sends nothing about you. Published trees can be seen by anyone, inside or outside the app.</p>
         <ul>
-            <li>Uninstalling the app (removes all local data)</li>
-            <li>Clearing app data through your device settings</li>
+            <li><strong>Opt-in, per profile:</strong> nothing is published by default. Only a parent can publish a profile's tree, behind the parental gate and after Family sync is set up; that step is the parent's consent.</li>
+            <li><strong>What is published (readable, not encrypted):</strong> a random public ID (not the account ID), a nickname, the profile's character, the country and optional region picked for the tree from a list, and the tree's growth and appearance. The place is never taken from GPS, the location permission or your IP address. A tree appears on the map only from the sapling stage (about a week of steady brushing). Profile names, ages, photos and brushing records are never published.</li>
+            <li><strong>What the server keeps with a published tree,</strong> without showing it on the map: the account it belongs to, which profile it came from, and when it was first published, last updated and last renamed.</li>
+            <li><strong>Nicknames:</strong> the app suggests a nickname such as "Sparkly Dino 27". Please do not use a child's real name. Nicknames are 2 to 20 characters, may not contain links, emoji or long numbers, pass a word filter, and can be changed once every 30 days after publishing.</li>
+            <li><strong>Reports and moderation:</strong> anyone signed in can report a tree's nickname or content, behind the parental gate. A report stores the reporting account, the reason ("name" or "other") and the time. A tree reported by three different accounts is hidden automatically, and we can take a tree down or restore it by hand. To ask us to remove a tree, use the report button or the contact in section 13.</li>
+            <li><strong>Removal and retention:</strong> a published tree stays until it is removed from the map by the parent, taken down by us, or the account is deleted. Removing it deletes its public entry and its reports immediately; deleting the account deletes all of the account's published trees and the reports it made or received. Copies of the public map can remain in caches for up to five minutes.</li>
         </ul>
-        <p>Since no data exists on external servers, uninstalling the app ensures complete data removal.</p>
-        <h2>9. Security</h2>
-        <p>Your data is protected by your device's built-in security features, including device encryption. Since no data is transmitted over the internet, there is no risk of data interception during transmission.</p>
-        <h2>10. Changes to This Privacy Policy</h2>
-        <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated "Last updated" date. We encourage you to review this page periodically.</p>
-        <h2>11. Contact Us</h2>
-        <p>If you have any questions or concerns about this Privacy Policy, please contact us at:</p>
-        <p><strong>Email:</strong> <a href="mailto:ggoboogihouse@gmail.com">ggoboogihouse@gmail.com</a></p>
+
+        <h2>7. Network Requests</h2>
+        <ul>
+            <li><strong>Version check:</strong> the app sends its bundle identifier to Apple's iTunes Lookup service to see whether an update is available.</li>
+            <li><strong>Review prompt:</strong> after some milestones the app may ask Apple's system to show a rating prompt; Apple decides whether it appears.</li>
+            <li><strong>Public World Map:</strong> opening Chika World downloads the public trees from our server (section 6).</li>
+            <li><strong>Family sync</strong> (only if a parent turns it on): encrypted data is sent to and fetched from our server (section 5). If the parent chooses Sign in with Google, the app contacts Google's sign-in servers.</li>
+            <li><strong>Publishing a tree</strong> (only if a parent chooses to): the details listed in section 6 are sent to our server.</li>
+        </ul>
+        <p>The version check, the review prompt and the map download do not include your family's profiles or records. As with any internet connection, network providers and our hosting provider can see ordinary connection data such as an IP address. Friend invites and anonymous diagnostics exist in the code but are switched off in the App Store version; they would only be turned on after this policy is updated.</p>
+
+        <h2>8. Data We Do Not Collect</h2>
+        <ul>
+            <li>No names, email addresses or phone numbers (sign-in asks Apple or Google for neither name nor email)</li>
+            <li>No readable profiles, photos or brushing records on our servers</li>
+            <li>No device location: no GPS, no location permission and no IP-based location. The only place information we receive in readable form is the country or region a parent publishes with a tree (section 6)</li>
+            <li>No advertising identifiers, ads or tracking</li>
+            <li>No third-party analytics or crash-reporting SDKs</li>
+            <li>No sale, rental or trade of any data</li>
+        </ul>
+
+        <h2>9. Children's Privacy</h2>
+        <p>Chika Buddy is made for families. Children cannot create accounts. The optional Family sync account belongs to the parent, is set up behind a parental gate, and stores only the hashed identifiers and encrypted data described in section 5. Publishing a tree on the public World Map is a parent's choice behind the same gate, and makes public only the details listed in section 6, under a nickname. The app does not profile children for advertising and does not send their names, ages, photos or brushing records to our servers in readable form. A parental gate does not itself replace any consent the law requires in your country. If you believe a child's information has been published without a parent's consent, you can ask us to remove it using the contact in section 13.</p>
+
+        <h2>10. Data Deletion</h2>
+        <p>You can delete a profile in the app, or delete all local Chika Buddy data by uninstalling the app or clearing its data. Photos, cards or backup files that you already saved or shared to another app or your photo library must be deleted there. Device backups (such as iCloud Backup) follow your system settings.</p>
+        <p>If you use Family sync, <strong>Delete account</strong> in the Family sync screen deletes all server data for your account, including any published trees. A parent can remove a single tree from the public World Map at any time in the app (Family sync → Public World Map). You can also ask us to remove a published tree using the contact in section 13.</p>
+
+        <h2>11. Security</h2>
+        <p>Data in the app is protected by your device's built-in security, including device encryption. Family sync data is encrypted on the device before upload and sent over HTTPS; the key never leaves your family's devices except as the recovery code you keep.</p>
+
+        <h2>12. Changes to This Policy</h2>
+        <p>We will update this page, and its "Last updated" date, before any change in how the app handles data, including before any optional network feature is turned on.</p>
+
+        <h2>13. Contact Us</h2>
+        <p>For privacy questions and requests, including removing a tree from the public World Map, please contact us at:<br>
+        Email: <a href="mailto:ggoboogihouse@gmail.com">ggoboogihouse@gmail.com</a></p>
+
         <div class="footer">
             <p>&copy; 2026 Sungjoo Hwang. All rights reserved.</p>
             <p>Chika Buddy is a free app with no ads and no tracking.</p>

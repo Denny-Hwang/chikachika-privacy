@@ -1,17 +1,17 @@
-# ChikaChika Buddy - Privacy Policy
+# Chika Buddy - Privacy Policy
 
-This repository hosts the privacy policy page for **ChikaChika Buddy**, a fun toothbrushing companion app for kids.
+This repository hosts the privacy policy page for **Chika Buddy**, a toothbrushing companion app for families. The App Store listing links to it.
 
 ## Overview
 
-The privacy policy is served as a static HTML page (`index.html`) via GitHub Pages.
+The policy is one static HTML page (`index.html`) served by GitHub Pages. Merging to `main` publishes it. The source of truth for the app's data handling is `PRIVACY.md` in the app repository; keep this page in step with it.
 
-## Key Points
+## Key points (1.7.0)
 
-- ChikaChika Buddy does **not** collect, store, or transmit any personal data
-- All app data is stored locally on the user's device
-- No third-party analytics, ads, or tracking services are used
-- The app includes a Mirror Mode with AR effects — all face data is processed on-device and never stored
+- No ads, no in-app purchases, no third-party analytics; the app works fully without an account
+- Profiles, brushing records and photos stay on the device unless a parent turns on the optional Family sync (Sign in with Apple or Google), which uploads them end-to-end encrypted
+- A parent can choose to publish a tree on the public World Map: a nickname, a character, a country or region picked from a list, and the tree
+- Mirror Mode camera frames and face/hand data are processed on-device and never stored or uploaded
 
 ## Contact
 
